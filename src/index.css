@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+    .glass-effect {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    }
+}
+
+:root, [data-theme="light"] {
+    --bg-main: #FAFAFA;
+    --text-main: #111827;
+    --text-muted: #6B7280;
+    --border-color: #E5E7EB;
+    
+    --surface: #ffffff;
+    --surface-hover: #F3F4F6;
+    
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(200, 162, 200, 0.2);
+    
+    --lavender-main: #8B5CF6;
+    --lavender-light: #EDE9FE;
+    --lavender-dark: #6D28D9;
+}
+
+[data-theme="dark"] {
+    --bg-main: #0F1015;
+    --text-main: #ffffff;
+    --text-muted: #9CA3AF;
+    --border-color: rgba(255, 255, 255, 0.1);
+    
+    --surface: #1E1E23;
+    --surface-hover: rgba(255, 255, 255, 0.05);
+
+    --glass-bg: rgba(30, 30, 35, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.08);
+
+    --lavender-main: #C8A2C8;
+    --lavender-light: #E6E6FA;
+    --lavender-dark: #A580A5;
+}
+
+[data-theme="midnight"] {
+    --bg-main: #0B0014;
+    --text-main: #F3E8FF;
+    --text-muted: #A78BFA;
+    --border-color: rgba(167, 139, 250, 0.2);
+    
+    --surface: #1B0B2E;
+    --surface-hover: rgba(167, 139, 250, 0.1);
+
+    --glass-bg: rgba(15, 0, 30, 0.6);
+    --glass-border: rgba(167, 139, 250, 0.3);
+
+    --lavender-main: #C084FC;
+    --lavender-light: #E9D5FF;
+    --lavender-dark: #9333EA;
+}
+
+body {
+    @apply antialiased font-sans transition-colors duration-300;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.delay-100 {
+    animation-delay: 100ms;
+}
+
+.delay-200 {
+    animation-delay: 200ms;
+}
+
+.delay-300 {
+    animation-delay: 300ms;
+}
+
+/* Custom Scrollbar for a cleaner feel */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}

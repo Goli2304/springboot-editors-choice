@@ -1,0 +1,15 @@
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\security\JwtTokenProvider.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\service\AuthService.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\controller\UserController.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\security\JwtAuthenticationFilter.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\dto\GoogleLoginRequest.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\entity\Role.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\dto\JwtAuthResponse.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\BackendApplication.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\controller\AuthController.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\entity\User.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\repository\UserRepository.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\security\SecurityConfig.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\dto\LoginRequest.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\security\CustomUserDetailsService.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\dto\SignupRequest.java

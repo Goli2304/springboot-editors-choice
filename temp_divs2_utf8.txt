@@ -1,0 +1,92 @@
+﻿105 div: 1 mdiv: 0 mmain: 0 <div className="min-h-screen bg-theme-bg text-theme-text flex flex-col items-center justify-center gap-4">
+108 div: 0 mdiv: 0 mmain: 0 </div>
+121 div: 1 mdiv: 0 mmain: 0 <div className={`min-h-screen ${themeFont} text-theme-text transition-colors duration-300 pb-20`} style={{ backgroundColor: theme?.background === 'dark' ? '#121212' : theme?.background === 'midnight' ? '#0b0f19' : 'var(--color-bg)' }}>
+124 div: 1 mdiv: 0 mmain: 1 <motion.main
+132 div: 1 mdiv: 1 mmain: 1 <motion.div variants={portfolioItem} className="lg:col-span-2 space-y-6">
+135 div: 1 mdiv: 2 mmain: 1 <motion.div
+144 div: 2 mdiv: 2 mmain: 1 <div className="w-full h-full bg-black flex items-center justify-center relative">
+145 div: 3 mdiv: 2 mmain: 1 <div className="text-white text-center">
+146 div: 4 mdiv: 2 mmain: 1 <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm cursor-pointer hover:scale-110 transition-transform">
+147 div: 4 mdiv: 2 mmain: 1 <div className="w-0 h-0 border-t-8 border-t-transparent border-l-[14px] border-l-white border-b-8 border-b-transparent ml-1"></div>
+148 div: 3 mdiv: 2 mmain: 1 </div>
+150 div: 2 mdiv: 2 mmain: 1 </div>
+151 div: 1 mdiv: 2 mmain: 1 </div>
+154 div: 1 mdiv: 2 mmain: 1 <div className="text-theme-muted font-medium">No media uploaded yet.</div>
+158 div: 2 mdiv: 2 mmain: 1 <div className="absolute top-4 right-4 flex gap-2">
+164 div: 1 mdiv: 2 mmain: 1 </div>
+165 div: 1 mdiv: 1 mmain: 1 </motion.div>
+169 div: 2 mdiv: 1 mmain: 1 <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide py-2">
+180 div: 3 mdiv: 1 mmain: 1 <div className="w-full h-full bg-black/80 flex items-center justify-center text-white text-[10px] p-2 text-center">
+182 div: 2 mdiv: 1 mmain: 1 </div>
+186 div: 1 mdiv: 1 mmain: 1 </div>
+190 div: 2 mdiv: 1 mmain: 1 <div className="glass-effect rounded-2xl p-8 mt-10">
+192 div: 3 mdiv: 1 mmain: 1 <div className="prose prose-sm md:prose-base dark:prose-invert max-w-none text-theme-text/80 whitespace-pre-wrap leading-relaxed">
+194 div: 2 mdiv: 1 mmain: 1 </div>
+196 div: 3 mdiv: 1 mmain: 1 <div className="mt-10 pt-8 border-t border-theme-border">
+200 div: 4 mdiv: 1 mmain: 1 <div className="flex flex-wrap gap-2">
+206 div: 3 mdiv: 1 mmain: 1 </div>
+207 div: 2 mdiv: 1 mmain: 1 </div>
+208 div: 1 mdiv: 1 mmain: 1 </div>
+209 div: 1 mdiv: 0 mmain: 1 </motion.div>
+212 div: 1 mdiv: 1 mmain: 1 <motion.div variants={portfolioItem} className="space-y-6">
+213 div: 1 mdiv: 2 mmain: 1 <motion.div
+217 div: 1 mdiv: 2 mmain: 1 <div className="absolute top-0 left-0 w-full h-32 opacity-20" style={{ background: `linear-gradient(to bottom, ${theme?.themeColor || '#C8A2C8'}, transparent)` }}></div>
+219 div: 2 mdiv: 2 mmain: 1 <div className="relative flex flex-col items-center text-center mt-4">
+225 div: 3 mdiv: 2 mmain: 1 <div className="flex items-center justify-center gap-2 mb-6 text-sm font-bold bg-theme-surface/80 backdrop-blur px-4 py-1.5 rounded-full border border-theme-border">
+228 div: 2 mdiv: 2 mmain: 1 </div>
+230 div: 3 mdiv: 2 mmain: 1 <div className="w-full flex flex-col gap-3 py-6 border-y border-theme-border mb-6 text-sm text-left">
+231 div: 4 mdiv: 2 mmain: 1 <div className="flex justify-between">
+234 div: 3 mdiv: 2 mmain: 1 </div>
+235 div: 4 mdiv: 2 mmain: 1 <div className="flex justify-between">
+238 div: 3 mdiv: 2 mmain: 1 </div>
+239 div: 4 mdiv: 2 mmain: 1 <div className="flex justify-between">
+242 div: 3 mdiv: 2 mmain: 1 </div>
+243 div: 2 mdiv: 2 mmain: 1 </div>
+246 div: 3 mdiv: 2 mmain: 1 <div className="w-full flex gap-3">
+273 div: 2 mdiv: 2 mmain: 1 </div>
+274 div: 1 mdiv: 2 mmain: 1 </div>
+275 div: 1 mdiv: 1 mmain: 1 </motion.div>
+278 div: 2 mdiv: 1 mmain: 1 <div className="glass-effect rounded-2xl p-6 border border-theme-border flex justify-between">
+279 div: 3 mdiv: 1 mmain: 1 <div className="text-center">
+280 div: 3 mdiv: 1 mmain: 1 <div className="flex items-center justify-center gap-1.5 text-theme-muted text-xs font-bold uppercase tracking-wide mb-1"><Eye className="w-3.5 h-3.5" /> Views</div>
+281 div: 3 mdiv: 1 mmain: 1 <div className="text-xl font-bold">{stats?.views || 0}</div>
+282 div: 2 mdiv: 1 mmain: 1 </div>
+283 div: 3 mdiv: 1 mmain: 1 <div className="text-center border-l border-theme-border pl-6">
+284 div: 3 mdiv: 1 mmain: 1 <div className="flex items-center justify-center gap-1.5 text-theme-muted text-xs font-bold uppercase tracking-wide mb-1"><Bookmark className="w-3.5 h-3.5" /> Saves</div>
+285 div: 3 mdiv: 1 mmain: 1 <div className="text-xl font-bold">{stats?.saves || 0}</div>
+286 div: 2 mdiv: 1 mmain: 1 </div>
+287 div: 3 mdiv: 1 mmain: 1 <div className="text-center border-l border-theme-border pl-6">
+288 div: 3 mdiv: 1 mmain: 1 <div className="flex items-center justify-center gap-1.5 text-theme-muted text-xs font-bold uppercase tracking-wide mb-1"><LayoutGrid className="w-3.5 h-3.5" /> Projects</div>
+289 div: 3 mdiv: 1 mmain: 1 <div className="text-xl font-bold">{stats?.projectsCount || 0}</div>
+290 div: 2 mdiv: 1 mmain: 1 </div>
+291 div: 1 mdiv: 1 mmain: 1 </div>
+293 div: 1 mdiv: 0 mmain: 1 </motion.div>
+294 div: 1 mdiv: -1 mmain: 1 </motion.div>
+297 div: 1 mdiv: 0 mmain: 1 <motion.div variants={portfolioItem} className="mt-12 w-full max-w-4xl mx-auto space-y-8">
+298 div: 2 mdiv: 0 mmain: 1 <div className="flex items-center gap-3 mb-6">
+302 div: 1 mdiv: 0 mmain: 1 </div>
+305 div: 2 mdiv: 0 mmain: 1 <div className="glass-effect rounded-2xl p-6 border border-theme-border">
+308 div: 3 mdiv: 0 mmain: 1 <div className="w-10 h-10 rounded-full bg-theme-surface overflow-hidden shrink-0 border border-theme-border">
+310 div: 2 mdiv: 0 mmain: 1 </div>
+311 div: 3 mdiv: 0 mmain: 1 <div className="flex-1 flex flex-col gap-3">
+318 div: 4 mdiv: 0 mmain: 1 <div className="flex justify-end">
+326 div: 3 mdiv: 0 mmain: 1 </div>
+327 div: 2 mdiv: 0 mmain: 1 </div>
+330 div: 3 mdiv: 0 mmain: 1 <div className="text-center py-4">
+333 div: 2 mdiv: 0 mmain: 1 </div>
+335 div: 1 mdiv: 0 mmain: 1 </div>
+338 div: 2 mdiv: 0 mmain: 1 <div className="space-y-4 pb-12">
+340 div: 3 mdiv: 0 mmain: 1 <div key={ref.id} className="glass-effect rounded-2xl p-6 border border-theme-border flex gap-4">
+341 div: 4 mdiv: 0 mmain: 1 <div className="w-10 h-10 rounded-full bg-theme-surface overflow-hidden shrink-0 border border-theme-border">
+343 div: 3 mdiv: 0 mmain: 1 </div>
+344 div: 4 mdiv: 0 mmain: 1 <div>
+345 div: 5 mdiv: 0 mmain: 1 <div className="flex items-center gap-2 mb-1">
+348 div: 4 mdiv: 0 mmain: 1 </div>
+350 div: 3 mdiv: 0 mmain: 1 </div>
+351 div: 2 mdiv: 0 mmain: 1 </div>
+354 div: 3 mdiv: 0 mmain: 1 <div className="text-center py-10 text-theme-muted italic">
+356 div: 2 mdiv: 0 mmain: 1 </div>
+358 div: 1 mdiv: 0 mmain: 1 </div>
+359 div: 1 mdiv: -1 mmain: 1 </motion.div>
+360 div: 1 mdiv: -1 mmain: 0 </motion.main>
+361 div: 0 mdiv: -1 mmain: 0 </div >

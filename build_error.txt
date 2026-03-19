@@ -1,0 +1,106 @@
+﻿
+> editors-choice-frontend@0.0.0 build
+> vite build
+
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 26 modules transformed.
+node.exe : 
+[31mΓ£ù[39m Build 
+failed in 665ms
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~
+~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: ([31mΓ£ù[39m   
+  Build failed in 6    
+65ms:String) [], R    
+emoteException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+[31merror during 
+build:
+[31m[vite:esbuild] 
+Transform failed with 
+1 error:
+D:/scratch/EditorsChoic
+eFrontend/src/pages/Mas
+terclasses.jsx:77:18: 
+ERROR: Unexpected 
+closing "motion.div" 
+tag does not match 
+opening "div" tag[31m
+file: [36mD:/scratch/E
+ditorsChoiceFrontend/sr
+c/pages/Masterclasses.j
+sx:77:18[31m
+[33m
+[33mUnexpected 
+closing "motion.div" 
+tag does not match 
+opening "div" tag[33m
+75 |                   
+       </motion.div>
+76 |                   
+   ))}
+77 |                  
+</motion.div>
+   |                   
+ ^
+78 |              
+</main>
+79 |          </div>
+[31m
+    at 
+failureErrorWithLog (D:
+\scratch\EditorsChoiceF
+rontend\node_modules\es
+build\lib\main.js:1467:
+15)
+    at D:\scratch\Edito
+rsChoiceFrontend\node_m
+odules\esbuild\lib\main
+.js:736:50
+    at responseCallback
+s.<computed> (D:\scratc
+h\EditorsChoiceFrontend
+\node_modules\esbuild\l
+ib\main.js:603:9)
+    at 
+handleIncomingPacket (D
+:\scratch\EditorsChoice
+Frontend\node_modules\e
+sbuild\lib\main.js:658:
+12)
+    at 
+Socket.readFromStdout (
+D:\scratch\EditorsChoic
+eFrontend\node_modules\
+esbuild\lib\main.js:581
+:7)
+    at Socket.emit 
+(node:events:508:28)
+    at addChunk (node:i
+nternal/streams/readabl
+e:563:12)
+    at readableAddChunk
+PushByteMode (node:inte
+rnal/streams/readable:5
+14:3)
+    at Readable.push (n
+ode:internal/streams/re
+adable:394:5)
+    at 
+Pipe.onStreamRead (node
+:internal/stream_base_c
+ommons:189:23)[39m
