@@ -39,21 +39,31 @@ export default function LeftSidebar({ user }) {
                 let userRating = 0;
 
                 // 1. Fetch Platform Stats (for Admin section)
-                const [uRes, pRes, cRes, mRes, allGigsRes] = await Promise.all([
-                    getUsers(),
-                    getPortfolios(),
-                    getChallenges(),
-                    getMasterclasses(),
-                    getGigs()
-                ]);
+                let uRes = { data: [] };
+                let pRes = { data: [] };
+                let cRes = { data: [] };
+                let mRes = { data: [] };
+                let allGigsRes = { data: [] };
+                
+                if (isAdmin) {
+                    [uRes, pRes, cRes, mRes, allGigsRes] = await Promise.all([
+                        getUsers().catch(() => ({ data: [] })),
+                        getPortfolios().catch(() => ({ data: [] })),
+                        getChallenges().catch(() => ({ data: [] })),
+                        getMasterclasses().catch(() => ({ data: [] })),
+                        getGigs().catch(() => ({ data: [] }))
+                    ]);
+                } else {
+                    allGigsRes = await getGigs().catch(() => ({ data: [] }));
+                }
 
                 // 2. Fetch Personal Stats (if not admin)
                 if (!isAdmin) {
                     const [followersRes, partRes, appsRes, ratingsRes] = await Promise.all([
-                        getFollowers(user.id),
-                        getParticipationsByUserId(user.id),
-                        getGigApplications(),
-                        getRatingsByCreator(user.id)
+                        getFollowers(user.id).catch(() => ({ data: [] })),
+                        getParticipationsByUserId(user.id).catch(() => ({ data: [] })),
+                        getGigApplications().catch(() => ({ data: [] })),
+                        getRatingsByCreator(user.id).catch(() => ({ data: [] }))
                     ]);
 
                     followerCount = followersRes.data.length;

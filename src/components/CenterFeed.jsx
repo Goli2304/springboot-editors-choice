@@ -14,6 +14,8 @@ export default function CenterFeed({ user }) {
     const [submitting, setSubmitting] = useState(false);
 
     const [selectedImage, setSelectedImage] = useState('');
+    const [portfolioLink, setPortfolioLink] = useState('');
+    const [showLinkInput, setShowLinkInput] = useState(false);
     const fileInputRef = useRef(null);
 
     const loadFeedData = async () => {
@@ -59,12 +61,15 @@ export default function CenterFeed({ user }) {
                 description: postContent,
                 category: "Insight", // Default category now that type selector is removed
                 image: selectedImage, // Attaching the base64 image if exists
+                portfolioLink: showLinkInput && portfolioLink.trim() !== '' ? portfolioLink.trim() : null,
                 tags: []
             };
             const res = await createPost(newPost);
             setPosts([res.data, ...posts]);
             setPostContent('');
             setSelectedImage('');
+            setPortfolioLink('');
+            setShowLinkInput(false);
         } catch (err) {
             console.error("Failed to post", err);
         }
@@ -108,6 +113,16 @@ export default function CenterFeed({ user }) {
                             onKeyDown={e => e.key === 'Enter' && handleCreatePost()}
                             className="w-full bg-transparent border-none text-white placeholder-gray-400 focus:outline-none focus:ring-0 text-lg mt-1"
                         />
+                        {showLinkInput && (
+                            <motion.input
+                                initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
+                                type="url"
+                                placeholder="Paste your portfolio or video link here..."
+                                value={portfolioLink}
+                                onChange={(e) => setPortfolioLink(e.target.value)}
+                                className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-purple-500 mt-3 transition-colors"
+                            />
+                        )}
                         {selectedImage && (
                             <div className="relative mt-4 w-max">
                                 <img src={selectedImage} alt="Preview" className="h-32 rounded-lg object-cover border border-white/10 shadow-lg" />
@@ -133,7 +148,10 @@ export default function CenterFeed({ user }) {
                     <button onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-full hover:bg-white/10 text-sm text-gray-300 hover:text-white transition-colors border border-white/5 whitespace-nowrap">
                         <ImageIcon className="w-4 h-4 text-pink-400" /> Photo
                     </button>
-                    <button className="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-full hover:bg-white/10 text-sm text-gray-300 hover:text-white transition-colors border border-white/5 whitespace-nowrap">
+                    <button 
+                        onClick={() => setShowLinkInput(!showLinkInput)}
+                        className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm transition-colors border whitespace-nowrap ${showLinkInput ? 'bg-purple-500/20 text-purple-300 border-purple-500/30' : 'bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white border-white/5'}`}
+                    >
                         <Video className="w-4 h-4 text-purple-400" /> Portfolio Link
                     </button>
 

@@ -13,17 +13,10 @@ const SPRING_BOOT_URL = 'http://localhost:8080/api';
 
 const apiSpringBoot = axios.create({
     baseURL: SPRING_BOOT_URL,
+    withCredentials: true, // This forces Axios to include the HttpOnly cookie in every request!
     headers: {
         'Content-Type': 'application/json'
     }
-});
-
-apiSpringBoot.interceptors.request.use((config) => {
-    const token = sessionStorage.getItem('token');
-    if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
 });
 
 // Helper to notify other tabs/components of data changes
@@ -33,9 +26,9 @@ const triggerSync = () => {
 
 // --- USERS ---
 export const getUsers = () => apiSpringBoot.get('/users');
+export const getCurrentUser = () => apiSpringBoot.get('/users/me');
 export const getUserById = (id) => apiSpringBoot.get(`/users/${id}`);
 export const getUserByEmail = async (email) => {
-    // Basic array filter since backend currently returns all users for GET /users
     const { data } = await apiSpringBoot.get(`/users`);
     return { data: data.filter(u => u.email === email) };
 };
@@ -47,100 +40,77 @@ export const createUser = (data) => api.post('/users', data); // Deprecated by S
 export const updateUser = (id, data) => apiSpringBoot.patch(`/users/${id}`, data);
 
 export const deleteUser = async (id) => {
-    // Cascading delete simulation for json-server
-
-    // 1. Delete all posts by this user
-    const { data: posts } = await getPostsByUserId(id);
-    for (const post of posts) {
-        await deletePost(post.id); // This will also delete likes for the post
-    }
-
-    // 2. Delete all likes by this user
-    const { data: userLikes } = await api.get(`/likes?userId=${id}`);
-    for (const like of userLikes) {
-        await api.delete(`/likes/${like.id}`);
-    }
-
-    // 3. Delete all followers/following records involving this user
-    const { data: followsAsFollower } = await api.get(`/followers?followerId=${id}`);
-    for (const f of followsAsFollower) {
-        await api.delete(`/followers/${f.id}`);
-    }
-    const { data: followsAsFollowing } = await api.get(`/followers?followingId=${id}`);
-    for (const f of followsAsFollowing) {
-        await api.delete(`/followers/${f.id}`);
-    }
-
-    // 4. Delete user's portfolios
-    const { data: portfolios } = await api.get(`/portfolios?userId=${id}`);
-    for (const p of portfolios) {
-        await deletePortfolio(p.id);
-    }
-
-    // 5. Finally, delete the user from Spring Boot
+    // Direct deletion from Spring Boot Database
     const response = await apiSpringBoot.delete(`/users/${id}`);
     triggerSync();
     return response;
 };
 
 // --- POSTS ---
-export const getPosts = () => api.get('/posts?_sort=createdAt&_order=desc');
-export const getPostsByUserId = (userId) => api.get(`/posts?userId=${userId}&_sort=createdAt&_order=desc`);
-export const createPost = (data) => api.post('/posts', { ...data, createdAt: new Date().toISOString() });
-export const updatePost = (id, data) => api.patch(`/posts/${id}`, data);
+export const getPosts = () => apiSpringBoot.get('/posts');
+export const getPostsByUserId = (userId) => apiSpringBoot.get(`/posts?userId=${userId}`);
+export const createPost = (data) => apiSpringBoot.post('/posts', data);
+export const updatePost = (id, data) => apiSpringBoot.patch(`/posts/${id}`, data);
 export const deletePost = async (id) => {
     // Delete all likes associated with this post first
-    const { data: likes } = await api.get(`/likes?postId=${id}`);
+    const { data: likes } = await apiSpringBoot.get(`/likes?postId=${id}`);
     for (const like of likes) {
-        await api.delete(`/likes/${like.id}`);
+        await apiSpringBoot.delete(`/likes/${like.id}`);
     }
-    const response = await api.delete(`/posts/${id}`);
+    const response = await apiSpringBoot.delete(`/posts/${id}`);
     triggerSync();
     return response;
 };
 
 // --- COMMENTS ---
-export const getCommentsByPost = (postId) => api.get(`/comments?postId=${postId}&_sort=createdAt&_order=desc`);
-export const getAllComments = () => api.get('/comments?_sort=createdAt&_order=desc');
-export const createComment = (data) => api.post('/comments', { ...data, createdAt: new Date().toISOString() });
+export const getCommentsByPost = (postId) => apiSpringBoot.get(`/comments?postId=${postId}`);
+export const getAllComments = () => apiSpringBoot.get('/comments');
+export const createComment = (data) => apiSpringBoot.post('/comments', data);
 export const deleteComment = async (id) => {
-    const response = await api.delete(`/comments/${id}`);
+    const response = await apiSpringBoot.delete(`/comments/${id}`);
     triggerSync(); // Signal other components to refresh
     return response;
 };
 
 // --- FOLLOWERS ---
-export const getFollowers = (userId) => api.get(`/followers?followingId=${userId}`);
-export const getFollowing = (userId) => api.get(`/followers?followerId=${userId}`);
-export const followUser = (followerId, followingId) => api.post('/followers', { followerId, followingId });
+export const getFollowers = (userId) => apiSpringBoot.get(`/followers?followingId=${userId}`);
+export const getFollowing = (userId) => apiSpringBoot.get(`/followers?followerId=${userId}`);
+export const followUser = (followerId, followingId) => apiSpringBoot.post('/followers', { followerId, followingId });
 export const unfollowUser = async (followerId, followingId) => {
-    const { data } = await api.get(`/followers?followerId=${followerId}&followingId=${followingId}`);
+    const { data } = await apiSpringBoot.get(`/followers?followerId=${followerId}&followingId=${followingId}`);
     if (data.length > 0) {
-        return api.delete(`/followers/${data[0].id}`);
+        return apiSpringBoot.delete(`/followers/${data[0].id}`);
     }
 };
 
 // --- LIKES ---
-export const getPostLikes = (postId) => api.get(`/likes?postId=${postId}`);
-export const checkUserLikedPost = (postId, userId) => api.get(`/likes?postId=${postId}&userId=${userId}`);
-export const likePost = (postId, userId) => api.post('/likes', { postId, userId });
+export const getPostLikes = (postId) => apiSpringBoot.get(`/likes?postId=${postId}`);
+export const checkUserLikedPost = (postId, userId) => apiSpringBoot.get(`/likes?postId=${postId}&userId=${userId}`);
+export const likePost = (postId, userId) => apiSpringBoot.post('/likes', { postId, userId });
 export const unlikePost = async (postId, userId) => {
-    const { data } = await api.get(`/likes?postId=${postId}&userId=${userId}`);
+    const { data } = await apiSpringBoot.get(`/likes?postId=${postId}&userId=${userId}`);
     if (data.length > 0) {
-        return api.delete(`/likes/${data[0].id}`);
+        return apiSpringBoot.delete(`/likes/${data[0].id}`);
     }
 };
 
 // --- PORTFOLIOS ---
-export const getPortfolios = () => api.get('/portfolios');
-export const getPortfolioById = (id) => api.get(`/portfolios/${id}`);
-export const getPortfolioByUserId = (userId) => api.get(`/portfolios?userId=${userId}`);
-export const getTrendingPortfolios = () => api.get('/portfolios?_sort=stats.views&_order=desc&_limit=10');
-export const getNewestPortfolios = () => api.get('/portfolios?_sort=createdAt&_order=desc&_limit=10');
-export const updatePortfolio = (id, data) => api.patch(`/portfolios/${id}`, { ...data, updatedAt: new Date().toISOString() });
-export const createPortfolio = (data) => api.post('/portfolios', { ...data, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+export const getPortfolios = () => apiSpringBoot.get('/portfolios');
+export const getPortfolioById = (id) => apiSpringBoot.get(`/portfolios/${id}`);
+export const getPortfolioByUserId = (userId) => apiSpringBoot.get(`/portfolios?userId=${userId}`);
+export const getTrendingPortfolios = async () => {
+    // Basic sorting stub since backend currently returns all for GET /portfolios
+    const { data } = await apiSpringBoot.get('/portfolios');
+    return { data: data.sort((a, b) => (b.stats?.views || 0) - (a.stats?.views || 0)).slice(0, 10) };
+};
+export const getNewestPortfolios = async () => {
+    const { data } = await apiSpringBoot.get('/portfolios');
+    return { data: data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 10) };
+};
+export const updatePortfolio = (id, data) => apiSpringBoot.patch(`/portfolios/${id}`, data);
+export const createPortfolio = (data) => apiSpringBoot.post('/portfolios', data);
 export const deletePortfolio = async (id) => {
-    const response = await api.delete(`/portfolios/${id}`);
+    const response = await apiSpringBoot.delete(`/portfolios/${id}`);
     triggerSync();
     return response;
 };
@@ -158,18 +128,18 @@ export const deleteReflection = async (id) => {
 };
 
 // --- MESSAGES & CHAT ---
-export const getConversations = (userId) => api.get(`/conversations?participantIds_like=${userId}&_sort=lastTimestamp&_order=desc`);
-export const getMessages = (conversationId) => api.get(`/messages?conversationId=${conversationId}&_sort=timestamp&_order=asc`);
-export const sendMessage = (data) => api.post('/messages', { ...data, timestamp: new Date().toISOString(), read: false });
-export const updateMessage = (id, data) => api.patch(`/messages/${id}`, data);
-export const deleteMessage = (id) => api.delete(`/messages/${id}`);
-export const createConversation = (data) => api.post('/conversations', { ...data, lastTimestamp: new Date().toISOString() });
-export const updateConversation = (id, data) => api.patch(`/conversations/${id}`, { ...data, lastTimestamp: new Date().toISOString() });
+export const getConversations = (userId) => apiSpringBoot.get(`/conversations?participantIds_like=${userId}`);
+export const getMessages = (conversationId) => apiSpringBoot.get(`/messages?conversationId=${conversationId}`);
+export const sendMessage = (data) => apiSpringBoot.post('/messages', { ...data, timestamp: new Date().toISOString(), read: false });
+export const updateMessage = (id, data) => apiSpringBoot.patch(`/messages/${id}`, data);
+export const deleteMessage = (id) => apiSpringBoot.delete(`/messages/${id}`);
+export const createConversation = (data) => apiSpringBoot.post('/conversations', { ...data, lastTimestamp: new Date().toISOString() });
+export const updateConversation = (id, data) => apiSpringBoot.patch(`/conversations/${id}`, data);
 
 // --- CONTACT US MESSAGES ---
-export const getContactMessages = () => api.get('/contactMessages?_sort=createdAt&_order=desc');
-export const createContactMessage = (data) => api.post('/contactMessages', { ...data, createdAt: new Date().toISOString(), status: 'pending' });
-export const updateContactMessage = (id, data) => api.patch(`/contactMessages/${id}`, data);
+export const getContactMessages = () => apiSpringBoot.get('/contactMessages');
+export const createContactMessage = (data) => apiSpringBoot.post('/contactMessages', data);
+export const updateContactMessage = (id, data) => apiSpringBoot.patch(`/contactMessages/${id}`, data);
 
 // --- GIGS & HIRING ---
 export const getGigs = () => api.get('/gigs?_sort=createdAt&_order=desc');
@@ -187,10 +157,10 @@ export const deleteGigApplication = (id) => api.delete(`/gigApplications/${id}`)
 export const updateGigApplication = (id, data) => api.patch(`/gigApplications/${id}`, data);
 
 // --- NOTIFICATIONS ---
-export const getNotifications = (userId) => api.get(`/notifications?userId=${userId}&_sort=createdAt&_order=desc`);
-export const createNotification = (data) => api.post('/notifications', { ...data, createdAt: new Date().toISOString(), read: false });
-export const markNotificationRead = (id) => api.patch(`/notifications/${id}`, { read: true });
-export const updateNotification = (id, data) => api.patch(`/notifications/${id}`, data);
+export const getNotifications = (userId) => apiSpringBoot.get(`/notifications?userId=${userId}`);
+export const createNotification = (data) => apiSpringBoot.post('/notifications', { ...data, createdAt: new Date().toISOString(), read: false });
+export const markNotificationRead = (id) => apiSpringBoot.patch(`/notifications/${id}`, { read: true });
+export const updateNotification = (id, data) => apiSpringBoot.patch(`/notifications/${id}`, data);
 
 // --- MASTERCLASSES & CHALLENGES ---
 export const getMasterclasses = () => api.get('/masterclasses');
@@ -219,10 +189,10 @@ export const getSettings = () => api.get('/settings');
 export const updateSettings = (data) => api.patch('/settings', data);
 
 // --- RATINGS ---
-export const getRatings = () => api.get('/ratings');
-export const getRatingsByCreator = (creatorId) => api.get(`/ratings?creatorId=${creatorId}`);
-export const createRating = (data) => api.post('/ratings', { ...data, createdAt: new Date().toISOString() });
-export const updateRating = (id, data) => api.patch(`/ratings/${id}`, data);
-export const deleteRating = (id) => api.delete(`/ratings/${id}`);
+export const getRatings = () => apiSpringBoot.get('/ratings');
+export const getRatingsByCreator = (creatorId) => apiSpringBoot.get(`/ratings?creatorId=${creatorId}`);
+export const createRating = (data) => apiSpringBoot.post('/ratings', data);
+export const updateRating = (id, data) => apiSpringBoot.patch(`/ratings/${id}`, data);
+export const deleteRating = (id) => apiSpringBoot.delete(`/ratings/${id}`);
 
 export default api;

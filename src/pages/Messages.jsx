@@ -26,6 +26,7 @@ export default function Messages() {
     const [uploading, setUploading] = useState(false);
     const [editingMessage, setEditingMessage] = useState(null);
     const [activeMessageOptions, setActiveMessageOptions] = useState(null);
+    const [searchQuery, setSearchQuery] = useState('');
 
     const messagesEndRef = useRef(null);
     const fileInputRef = useRef(null);
@@ -50,30 +51,13 @@ export default function Messages() {
                 const convRes = await getConversations(user.id);
                 let loadedConvs = convRes.data;
 
-                // Fetch interactions (Followers/Following) to filter the sidebar
-                const [followersRes, followingRes] = await Promise.all([
-                    getFollowers(user.id),
-                    getFollowing(user.id)
-                ]);
-
-                const interactionIds = new Set([
-                    ...followersRes.data.map(f => f.followerId),
-                    ...followingRes.data.map(f => f.followingId)
-                ]);
-
-                // Deduplicate and Filter conversations
+                // Deduplicate conversations (Take most recent if multiple exist for same user pair)
                 const uniqueConvsMap = new Map();
                 loadedConvs.forEach(conv => {
-                    const otherId = conv.participantIds.find(id => id !== user.id);
+                    const otherId = conv.participantIds.find(id => String(id) !== String(user.id));
                     if (!otherId) return;
-
-                    // RULES:
-                    // 1. Show if either user follows the other.
-                    // 2. Show if it's the Admin (ID 1) AND an actual message has been exchanged (not just the "Start" placeholder).
-                    const isFollowInteraction = interactionIds.has(otherId);
-                    const isAdminSupport = otherId === 1 && conv.lastMessage !== "Start a conversation";
                     
-                    if ((isFollowInteraction || isAdminSupport) && !uniqueConvsMap.has(otherId)) {
+                    if (!uniqueConvsMap.has(otherId)) {
                         uniqueConvsMap.set(otherId, conv);
                     }
                 });
@@ -126,21 +110,37 @@ export default function Messages() {
 
     // Fetch messages for active chat & Poll
     useEffect(() => {
-        if (!activeChat) return;
+        if (!activeChat || !user) return;
 
         const fetchChatMessages = async () => {
             try {
+                // Fetch new messages
                 const msgsRes = await getMessages(activeChat);
                 setMessages(msgsRes.data);
+
+                // Fetch new conversations to ensure list order updates dynamically
+                const convRes = await getConversations(user.id);
+                setConversations(prevConvs => {
+                    // Update the existing conversations while preserving filter logic
+                    // If a conversation exists in the new fetch, update its details
+                    const updatedConvs = prevConvs.map(oldConv => {
+                        const newConv = convRes.data.find(c => c.id === oldConv.id);
+                        return newConv || oldConv;
+                    });
+                    
+                    // Sort them fresh by lastTimestamp
+                    return updatedConvs.sort((a, b) => new Date(b.lastTimestamp || 0) - new Date(a.lastTimestamp || 0));
+                });
+
             } catch (err) {
-                console.error("Failed to load messages", err);
+                console.error("Failed to load real-time chat data", err);
             }
         };
 
         fetchChatMessages();
         const interval = setInterval(fetchChatMessages, 3000); // Polling every 3s
         return () => clearInterval(interval);
-    }, [activeChat]);
+    }, [activeChat, user]);
 
     // Auto scroll bottom
     useEffect(() => {
@@ -285,9 +285,59 @@ export default function Messages() {
                 <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className={`w-full md:w-[350px] flex-shrink-0 glass-effect rounded-2xl border border-theme-border flex flex-col overflow-hidden h-full ${activeChat ? 'hidden md:flex' : 'flex'}`}>
                     <div className="p-4 border-b border-theme-border">
                         <h2 className="text-xl font-bold font-poppins mb-3">Messages</h2>
-                        <div className="relative">
+                        <div className="relative z-50">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-theme-muted" />
-                            <input type="text" placeholder="Search conversations..." className="w-full bg-theme-surface border border-theme-border rounded-lg py-2 pl-9 pr-4 text-sm focus:outline-none focus:border-lavender text-theme-text" />
+                            <input 
+                                type="text" 
+                                placeholder="Search all creators..." 
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                className="w-full bg-theme-surface border border-theme-border rounded-lg py-2 pl-9 pr-4 text-sm focus:outline-none focus:border-lavender text-theme-text" 
+                            />
+                            
+                            {/* Global Search Dropdown */}
+                            {searchQuery.trim() && (
+                                <div className="absolute top-full mt-1 w-full bg-theme-surface border border-theme-border rounded-lg shadow-xl max-h-60 overflow-y-auto">
+                                    {Object.values(usersMap)
+                                        .filter(u => u.id !== user.id && (
+                                            u.name?.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                            u.username?.toLowerCase().includes(searchQuery.toLowerCase())
+                                        ))
+                                        .map(u => (
+                                            <div 
+                                                key={u.id} 
+                                                onClick={async () => {
+                                                    setSearchQuery('');
+                                                    // Check if conv exists
+                                                    let existingConv = conversations.find(c => c.participantIds.includes(u.id) || c.participantIds.includes(Number(u.id)));
+                                                    if (existingConv) {
+                                                        handleChatSelect(existingConv.id, u.id);
+                                                    } else {
+                                                        // Create new conversation on the fly
+                                                        try {
+                                                            const newConv = await createConversation({
+                                                                participantIds: [String(user.id), String(u.id)],
+                                                                lastMessage: "Start a conversation",
+                                                                lastTimestamp: new Date().toISOString()
+                                                            });
+                                                            setConversations([newConv.data, ...conversations]);
+                                                            handleChatSelect(newConv.data.id, u.id);
+                                                        } catch (err) {
+                                                            toast.error("Failed to start conversation");
+                                                        }
+                                                    }
+                                                }}
+                                                className="flex items-center gap-3 p-3 hover:bg-theme-surface-hover cursor-pointer border-b border-theme-border last:border-0"
+                                            >
+                                                <img src={u.profileImage || `https://ui-avatars.com/api/?name=${u.name}&background=random`} alt={u.name} className="w-8 h-8 rounded-full" />
+                                                <div>
+                                                    <p className="font-bold text-sm text-theme-text">{u.name}</p>
+                                                    <p className="text-xs text-lavender font-semibold uppercase">{u.role}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                </div>
+                            )}
                         </div>
                     </div>
 

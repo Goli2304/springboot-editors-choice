@@ -1,0 +1,169 @@
+﻿.\apache-maven-3.9.6\bin\mvn : WARNING: A 
+restricted method in java.lang.System has been 
+called
+At line:1 char:1
++ .\apache-maven-3.9.6\bin\mvn clean compile > 
+compile_error.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNIN 
+   G: A rest...has been called:String) [], RemoteE  
+  xception
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: java.lang.System::load has been called by 
+org.fusesource.jansi.internal.JansiLoader in an 
+unnamed module (file:/C:/Users/parth%20vora/Desktop/
+Editor-s-Choice-main/Editor-s-Choice-main/EditorsCho
+iceFrontend/EditorsChoiceBackend/apache-maven-3.9.6/
+lib/jansi-2.4.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to 
+avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a 
+future release unless native access is enabled
+
+WARNING: A terminally deprecated method in 
+sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has 
+been called by com.google.common.util.concurrent.Abs
+tractFuture$UnsafeAtomicHelper (file:/C:/Users/parth
+%20vora/Desktop/Editor-s-Choice-main/Editor-s-Choice
+-main/EditorsChoiceFrontend/EditorsChoiceBackend/apa
+che-maven-3.9.6/lib/guava-32.0.1-jre.jar)
+WARNING: Please consider reporting this to the 
+maintainers of class com.google.common.util.concurre
+nt.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be 
+removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.editorschoice:backend >----------------------
+[INFO] Building backend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ backend ---
+[INFO] Deleting C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ backend ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 23 source files with javac [debug release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[19,18] cannot find symbol
+  symbol:   method setCreatedAt(java.time.LocalDateTime)
+  location: variable portfolio of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[20,18] cannot find symbol
+  symbol:   method setUpdatedAt(java.time.LocalDateTime)
+  location: variable portfolio of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[38,33] cannot find symbol
+  symbol:   method getBasicInfo()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[38,105] cannot find symbol
+  symbol:   method getBasicInfo()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[39,33] cannot find symbol
+  symbol:   method getAbout()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[39,97] cannot find symbol
+  symbol:   method getAbout()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[40,33] cannot find symbol
+  symbol:   method getSkills()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[40,99] cannot find symbol
+  symbol:   method getSkills()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[41,33] cannot find symbol
+  symbol:   method getMedia()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[41,97] cannot find symbol
+  symbol:   method getMedia()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[42,33] cannot find symbol
+  symbol:   method getStats()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[42,97] cannot find symbol
+  symbol:   method getStats()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[43,63] cannot find symbol
+  symbol:   method isAvailability()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[44,33] cannot find symbol
+  symbol:   method getTheme()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[44,97] cannot find symbol
+  symbol:   method getTheme()
+  location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[46,30] cannot find symbol
+  symbol:   method setUpdatedAt(java.time.LocalDateTime)
+  location: variable existingPortfolio of type com.editorschoice.backend.entity.Portfolio
+[INFO] 16 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.843 s
+[INFO] Finished at: 2026-03-21T12:30:26+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project backend: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[19,18] cannot find symbol
+[ERROR]   symbol:   method setCreatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable portfolio of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[20,18] cannot find symbol
+[ERROR]   symbol:   method setUpdatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable portfolio of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[38,33] cannot find symbol
+[ERROR]   symbol:   method getBasicInfo()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[38,105] cannot find symbol
+[ERROR]   symbol:   method getBasicInfo()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[39,33] cannot find symbol
+[ERROR]   symbol:   method getAbout()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[39,97] cannot find symbol
+[ERROR]   symbol:   method getAbout()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[40,33] cannot find symbol
+[ERROR]   symbol:   method getSkills()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[40,99] cannot find symbol
+[ERROR]   symbol:   method getSkills()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[41,33] cannot find symbol
+[ERROR]   symbol:   method getMedia()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[41,97] cannot find symbol
+[ERROR]   symbol:   method getMedia()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[42,33] cannot find symbol
+[ERROR]   symbol:   method getStats()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[42,97] cannot find symbol
+[ERROR]   symbol:   method getStats()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[43,63] cannot find symbol
+[ERROR]   symbol:   method isAvailability()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[44,33] cannot find symbol
+[ERROR]   symbol:   method getTheme()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[44,97] cannot find symbol
+[ERROR]   symbol:   method getTheme()
+[ERROR]   location: variable newPortfolioData of type com.editorschoice.backend.entity.Portfolio
+[ERROR] /C:/Users/parth vora/Desktop/Editor-s-Choice-main/Editor-s-Choice-main/EditorsChoiceFrontend/EditorsChoiceBackend/src/main/java/com/editorschoice/backend/service/PortfolioService.java:[46,30] cannot find symbol
+[ERROR]   symbol:   method setUpdatedAt(java.time.LocalDateTime)
+[ERROR]   location: variable existingPortfolio of type com.editorschoice.backend.entity.Portfolio
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

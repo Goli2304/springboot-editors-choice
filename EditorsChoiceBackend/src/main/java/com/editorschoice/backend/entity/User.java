@@ -27,6 +27,7 @@ public class User {
     private int followersCount;
     private int followingCount;
     private boolean isEnabled;
+    private Integer profileViews = 0;
     private LocalDateTime createdAt;
     
     // Client-specific business fields
@@ -82,6 +83,9 @@ public class User {
 
     public boolean isEnabled() { return isEnabled; }
     public void setEnabled(boolean enabled) { isEnabled = enabled; }
+
+    public Integer getProfileViews() { return profileViews; }
+    public void setProfileViews(Integer profileViews) { this.profileViews = profileViews; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

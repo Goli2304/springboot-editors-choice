@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -25,14 +28,21 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> authenticateUser(@RequestBody LoginRequest loginRequest) {
+    public ResponseEntity<?> authenticateUser(@RequestBody LoginRequest loginRequest, HttpServletResponse res) {
         try {
             JwtAuthResponse response = authService.authenticateUser(loginRequest);
             
-            // Map the response format to match frontend expectation { success: true, token, user }
+            ResponseCookie springCookie = ResponseCookie.from("jwt", response.getToken())
+                    .httpOnly(true)
+                    .secure(false) // Assuming localhost / HTTP for development
+                    .path("/")
+                    .maxAge(7 * 24 * 60 * 60)
+                    .build();
+            res.addHeader(HttpHeaders.SET_COOKIE, springCookie.toString());
+
             Map<String, Object> responseBody = new HashMap<>();
             responseBody.put("success", true);
-            responseBody.put("token", response.getToken());
+            // Removing raw token from JSON response body!
             responseBody.put("user", response.getUser());
             
             return ResponseEntity.ok(responseBody);
@@ -64,13 +74,20 @@ public class AuthController {
     }
 
     @PostMapping("/google")
-    public ResponseEntity<?> googleLogin(@RequestBody GoogleLoginRequest request) {
+    public ResponseEntity<?> googleLogin(@RequestBody GoogleLoginRequest request, HttpServletResponse res) {
         try {
             JwtAuthResponse response = authService.googleLogin(request);
             
+            ResponseCookie springCookie = ResponseCookie.from("jwt", response.getToken())
+                    .httpOnly(true)
+                    .secure(false)
+                    .path("/")
+                    .maxAge(7 * 24 * 60 * 60)
+                    .build();
+            res.addHeader(HttpHeaders.SET_COOKIE, springCookie.toString());
+
             Map<String, Object> responseBody = new HashMap<>();
             responseBody.put("success", true);
-            responseBody.put("token", response.getToken());
             responseBody.put("user", response.getUser());
             
             return ResponseEntity.ok(responseBody);
@@ -80,5 +97,20 @@ public class AuthController {
              errorBody.put("message", "Google login failed: " + e.getMessage());
              return ResponseEntity.badRequest().body(errorBody);
         }
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpServletResponse res) {
+        ResponseCookie springCookie = ResponseCookie.from("jwt", "")
+                .httpOnly(true)
+                .secure(false)
+                .path("/")
+                .maxAge(0) // Expire immediately
+                .build();
+        res.addHeader(HttpHeaders.SET_COOKIE, springCookie.toString());
+        
+        Map<String, Object> responseBody = new HashMap<>();
+        responseBody.put("success", true);
+        return ResponseEntity.ok(responseBody);
     }
 }

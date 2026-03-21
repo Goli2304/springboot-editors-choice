@@ -17,10 +17,10 @@ export default function RightSidebar() {
         const fetchData = async () => {
             try {
                 const [creatorsRes, mcRes, chRes, ratingsRes] = await Promise.all([
-                    getUsers(),
-                    getMasterclasses(),
-                    getChallenges(),
-                    getRatings()
+                    getUsers().catch(() => ({ data: [] })),
+                    getMasterclasses().catch(() => ({ data: [] })),
+                    getChallenges().catch(() => ({ data: [] })),
+                    getRatings().catch(() => ({ data: [] }))
                 ]);
 
                 const allRatings = ratingsRes.data || [];

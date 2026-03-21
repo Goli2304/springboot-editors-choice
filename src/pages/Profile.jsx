@@ -139,6 +139,13 @@ export default function Profile() {
                 const res = await followUser(user.id, profileId);
                 setFollowers(prev => [...prev, res.data]);
                 setIsFollowing(true);
+
+                // Send notification
+                await createNotification({
+                    userId: profileId,
+                    type: 'follow',
+                    title: `${user.name || 'Someone'} started following you.`
+                });
             }
         } catch (err) {
             console.error(err);

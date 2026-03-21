@@ -60,6 +60,14 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/portfolios/**", "/api/portfolios").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/users/**", "/api/users").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/followers/**", "/api/followers").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/posts/**", "/api/posts").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/comments/**", "/api/comments").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/likes/**", "/api/likes").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/ratings/**", "/api/ratings").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/contactMessages").permitAll()
                 .anyRequest().authenticated()
             );
 

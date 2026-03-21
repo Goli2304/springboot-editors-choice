@@ -46,17 +46,17 @@ const AdminDashboard = () => {
     const refreshData = async () => {
         try {
             const [uRes, pRes, rRes, mRes, cRes, aRes, postsRes, commentsRes, sRes, gigsRes, contactRes] = await Promise.all([
-                getUsers(),
-                getPortfolios(),
-                getReflections(),
-                getMasterclasses(),
-                getChallenges(),
-                getActivityLogs(),
-                getPosts(),
-                getAllComments(),
-                getSettings(),
-                getGigs(),
-                getContactMessages()
+                getUsers().catch(() => ({ data: [] })),
+                getPortfolios().catch(() => ({ data: [] })),
+                getReflections().catch(() => ({ data: [] })),
+                getMasterclasses().catch(() => ({ data: [] })),
+                getChallenges().catch(() => ({ data: [] })),
+                getActivityLogs().catch(() => ({ data: [] })),
+                getPosts().catch(() => ({ data: [] })),
+                getAllComments().catch(() => ({ data: [] })),
+                getSettings().catch(() => ({ data: { maintenanceMode: false } })),
+                getGigs().catch(() => ({ data: [] })),
+                getContactMessages().catch(() => ({ data: [] }))
             ]);
 
             setDbData({

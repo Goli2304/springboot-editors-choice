@@ -22,6 +22,23 @@ public class UserController {
         return ResponseEntity.ok(userRepository.findAll());
     }
 
+    @GetMapping("/me")
+    public ResponseEntity<?> getCurrentUser(org.springframework.security.core.Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getPrincipal())) {
+            return ResponseEntity.status(401).build();
+        }
+        
+        String username = authentication.getName(); // JWT username
+        Optional<User> userOptional = userRepository.findByEmail(username).or(() -> userRepository.findByUsername(username));
+        
+        if (userOptional.isPresent()) {
+            User user = userOptional.get();
+            user.setPassword(null);
+            return ResponseEntity.ok(user);
+        }
+        return ResponseEntity.status(401).build();
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<?> getUserById(@PathVariable String id) {
         Optional<User> user = userRepository.findById(id);
@@ -47,6 +64,7 @@ public class UserController {
         if (updates.containsKey("bio")) user.setBio((String) updates.get("bio"));
         if (updates.containsKey("profileImage")) user.setProfileImage((String) updates.get("profileImage"));
         if (updates.containsKey("coverImage")) user.setCoverImage((String) updates.get("coverImage"));
+        if (updates.containsKey("profileViews")) user.setProfileViews((Integer) updates.get("profileViews"));
         
         // Client specific fields
         if (updates.containsKey("companyName")) user.setCompanyName((String) updates.get("companyName"));

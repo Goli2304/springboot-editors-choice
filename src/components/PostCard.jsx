@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, MessageSquare, Share2, MoreVertical, Trash2, Edit3, X } from 'lucide-react';
+import { Heart, MessageSquare, Share2, MoreVertical, Trash2, Edit3, X, Link as LinkIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { likePost, unlikePost, getPostLikes, checkUserLikedPost, deletePost, getUserById, getCommentsByPost, createComment, deleteComment } from '../services/api';
 import { useNavigate } from 'react-router-dom';
@@ -205,6 +205,12 @@ export default function PostCard({ post, onDelete }) {
                     <h2 className="text-lg font-bold text-white leading-tight">{post.title}</h2>
                 )}
                 <p className="text-sm text-gray-300 leading-relaxed whitespace-pre-line">{post.description}</p>
+                
+                {post.portfolioLink && (
+                    <a href={post.portfolioLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-lavender hover:text-lavender-dark transition-colors mt-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10">
+                        <LinkIcon className="w-4 h-4" /> {post.portfolioLink.replace(/^https?:\/\//, '')}
+                    </a>
+                )}
 
                 {post.tags && post.tags.length > 0 && (
                     <div className="flex flex-wrap gap-2 pt-1">

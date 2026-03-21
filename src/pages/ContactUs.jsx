@@ -45,9 +45,9 @@ export default function ContactUs() {
         try {
             // 1. Create the contact message
             await createContactMessage({
-                userId: user.id,
-                userName: user.name,
-                userRole: user.role,
+                userId: user?.id || null,
+                userName: user?.name || formData.name,
+                userRole: user?.role || 'Guest',
                 ...formData
             });
 
@@ -60,7 +60,7 @@ export default function ContactUs() {
                 await createNotification({
                     userId: admin.id,
                     type: 'message',
-                    title: `New ${formData.category} from ${user.name}`,
+                    title: `New ${formData.category} from ${user?.name || formData.name}`,
                     message: formData.subject,
                     actionLink: `/admin/dashboard`, // They will check their contact us tab
                     notificationType: 'contact_message'
@@ -123,7 +123,7 @@ export default function ContactUs() {
                                         </div>
                                         <div>
                                             <h4 className="font-bold text-gray-200 mb-1">Email Us</h4>
-                                            <p className="text-theme-muted">info@editorschoice.com</p>
+                                            <p className="text-theme-muted">parthvora2307@gmail.com</p>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">

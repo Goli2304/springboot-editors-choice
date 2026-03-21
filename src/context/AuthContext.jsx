@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { getUserByEmail, getUserByEmailOrUsername, getSettings, logActivity } from '../services/api';
+import axios from 'axios';
+import { getCurrentUser, getUserById, getSettings, logActivity } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -8,58 +9,54 @@ export const AuthProvider = ({ children }) => {
     const [activeRole, setActiveRole] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // Initialize auth state and setup sync polling
+    // Initialize auth state by checking the HttpOnly Cookie securely
     useEffect(() => {
-        const token = sessionStorage.getItem('token');
-        const authUser = sessionStorage.getItem('authUser');
-        const storedRole = sessionStorage.getItem('activeRole');
-
-        if (token && authUser) {
-            const parsedUser = JSON.parse(authUser);
-            setUser(parsedUser);
-            if (storedRole) {
-                setActiveRole(storedRole);
-            } else if (parsedUser.role) {
-                setActiveRole(parsedUser.role);
-            } else if (parsedUser.roles && parsedUser.roles.length > 0) {
-                setActiveRole(parsedUser.roles[0]);
+        const checkSession = async () => {
+            try {
+                // If the user has a valid HttpOnly cookie, this will return their info
+                const res = await getCurrentUser();
+                if (res.data) {
+                    const authenticatedUser = res.data;
+                    setUser(authenticatedUser);
+                    
+                    const storedRole = sessionStorage.getItem('activeRole');
+                    if (storedRole) {
+                        setActiveRole(storedRole);
+                    } else if (authenticatedUser.role) {
+                        setActiveRole(authenticatedUser.role);
+                    } else if (authenticatedUser.roles && authenticatedUser.roles.length > 0) {
+                        setActiveRole(authenticatedUser.roles[0]);
+                    }
+                }
+            } catch (err) {
+                // Ignore 401s, just means the cookie isn't present
+                sessionStorage.removeItem('activeRole');
+            } finally {
+                setLoading(false);
             }
-        }
-        setLoading(false);
+        };
 
-        // Setup periodic check to ensure user still exists/is enabled
+        checkSession();
+
         const interval = setInterval(() => {
-            if (sessionStorage.getItem('token')) {
+            if (user && user.id) {
                 refreshUser();
             }
-        }, 10000); // Check every 10 seconds
+        }, 15000); // Poll every 15s to check if account is disabled by admin
 
         return () => clearInterval(interval);
-    }, []);
+    }, [user?.id]);
 
     const login = async (credentials) => {
         try {
-            // First hit the Spring Boot Auth Endpoint
-            const res = await fetch('http://localhost:8080/api/auth/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    identifier: credentials.identifier,
-                    password: credentials.password
-                })
-            });
+            // Send exact credentials securely over POST withCredentials
+            const res = await axios.post('http://localhost:8080/api/auth/login', {
+                identifier: credentials.identifier,
+                password: credentials.password
+            }, { withCredentials: true });
 
-            const data = await res.json();
-
-            if (!res.ok) {
-                // Return structured error as expected by Login.jsx
-                return { success: false, status: res.status, message: data.message || "Invalid credentials." };
-            }
-
-            // Spring Boot returns { token, user }
-            const foundUser = data.user;
+            // Spring Boot successfully validated credentials, attached a secure Set-Cookie, and returned User object
+            const foundUser = res.data.user;
             
             // Validate Maintenance Mode (Requires admin privileges)
             try {
@@ -82,10 +79,7 @@ export const AuthProvider = ({ children }) => {
                 console.warn("Could not fetch maintenance settings", e);
             }
 
-            // Successfully Authenticated: Save User State
-            sessionStorage.setItem('token', data.token); // Save real JWT token
-            sessionStorage.setItem('authUser', JSON.stringify(foundUser));
-
+            // Successfully Authenticated! The true JWT is now safely hidden in an HttpOnly cookie flag
             const defaultRole = foundUser.role?.toLowerCase() || (foundUser.roles ? foundUser.roles[0].toLowerCase() : 'creator');
             if (defaultRole) {
                 sessionStorage.setItem('activeRole', defaultRole);
@@ -103,16 +97,25 @@ export const AuthProvider = ({ children }) => {
 
         } catch (error) {
             console.error("Login failed:", error);
-            return { success: false, status: 500, message: "Internal server error. Cannot connect to backend." };
+            const errBody = error.response?.data?.message || "Invalid credentials.";
+            return { success: false, status: error.response?.status || 500, message: errBody };
         }
     };
 
-    const logout = () => {
+    const logout = async () => {
         if (user) {
-            logActivity(user.id, 'LOGOUT', 'USER_ACCOUNT');
+            try {
+                logActivity(user.id, 'LOGOUT', 'USER_ACCOUNT');
+            } catch(e) {}
         }
-        sessionStorage.removeItem('token');
-        sessionStorage.removeItem('authUser');
+        
+        // Command Spring Boot to explicitly destroy the active secure Cookie Session
+        try {
+            await axios.post('http://localhost:8080/api/auth/logout', {}, { withCredentials: true });
+        } catch (e) {
+            console.error("Error clearing cookie on logout", e);
+        }
+        
         sessionStorage.removeItem('activeRole');
         setUser(null);
         setActiveRole(null);
@@ -124,19 +127,16 @@ export const AuthProvider = ({ children }) => {
     };
 
     const refreshUser = async () => {
-        const authUser = sessionStorage.getItem('authUser');
-        if (!authUser) return;
+        if (!user) return;
 
         try {
             const settingsRes = await getSettings();
             const settings = Array.isArray(settingsRes.data) ? settingsRes.data[0] : settingsRes.data;
             const maintenanceMode = settings?.maintenanceMode;
 
-            const currentUser = JSON.parse(authUser);
-
             // Robust Admin Check
-            const isAdmin = currentUser.role?.toUpperCase() === 'ADMIN' ||
-                (Array.isArray(currentUser.roles) && currentUser.roles.some(r => r.toUpperCase() === 'ADMIN'));
+            const isAdmin = user.role?.toUpperCase() === 'ADMIN' ||
+                (Array.isArray(user.roles) && user.roles.some(r => r.toUpperCase() === 'ADMIN'));
 
             console.log(`[Auth] Maintenance Mode: ${maintenanceMode}, User Admin: ${isAdmin}`);
 
@@ -147,10 +147,10 @@ export const AuthProvider = ({ children }) => {
                 return;
             }
 
-            const res = await getUserByEmail(currentUser.email);
+            const res = await getCurrentUser();
 
-            if (res.data.length > 0) {
-                const updatedUser = res.data[0];
+            if (res.data) {
+                const updatedUser = res.data;
 
                 // If user is disabled by admin, force logout
                 if (updatedUser.isEnabled === false) {
@@ -159,9 +159,7 @@ export const AuthProvider = ({ children }) => {
                     return;
                 }
 
-                const { password, ...userWithoutPassword } = updatedUser;
-                sessionStorage.setItem('authUser', JSON.stringify(userWithoutPassword));
-                setUser(userWithoutPassword);
+                setUser(updatedUser); 
             } else {
                 // User not found in DB (deleted by admin)
                 console.warn("User record not found. Account may have been deleted by admin. Logging out.");
@@ -190,29 +188,17 @@ export const AuthProvider = ({ children }) => {
             console.log("Google User Data:", googleUser);
 
             // POST to backend
-            const res = await fetch('http://localhost:8080/api/auth/google', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    email: googleUser.email,
-                    firstName: googleUser.given_name || '',
-                    lastName: googleUser.family_name || '',
-                    name: googleUser.name,
-                    googleId: googleUser.sub,
-                    profileImage: googleUser.picture,
-                    role: role.toUpperCase()
-                })
-            });
+            const res = await axios.post('http://localhost:8080/api/auth/google', {
+                email: googleUser.email,
+                firstName: googleUser.given_name || '',
+                lastName: googleUser.family_name || '',
+                name: googleUser.name,
+                googleId: googleUser.sub,
+                profileImage: googleUser.picture,
+                role: role.toUpperCase()
+            }, { withCredentials: true });
 
-            const data = await res.json();
-
-            if (!res.ok) {
-                return { success: false, status: res.status, message: data.message || "Google authentication failed." };
-            }
-
-            const foundUser = data.user;
+            const foundUser = res.data.user;
 
             // Check Maintenance Mode
             try {
@@ -233,10 +219,7 @@ export const AuthProvider = ({ children }) => {
                 console.warn("Could not fetch maintenance settings", e);
             }
 
-            // Perform Login
-            sessionStorage.setItem('token', data.token); // Save real JWT token
-            sessionStorage.setItem('authUser', JSON.stringify(foundUser));
-
+            // Perform Login, token securely generated and attached via HttpOnly cookie implicitly!
             const defaultRole = foundUser.role || (foundUser.roles ? foundUser.roles[0] : 'creator');
             if (defaultRole) {
                 const roleStr = typeof defaultRole === 'string' ? defaultRole.toLowerCase() : 'creator';
@@ -252,7 +235,8 @@ export const AuthProvider = ({ children }) => {
             return { success: true };
         } catch (error) {
             console.error("Google Login Failed:", error);
-            return { success: false, message: "Google authentication failed." };
+            const errBody = error.response?.data?.message || "Google authentication failed.";
+            return { success: false, message: errBody };
         }
     };
 

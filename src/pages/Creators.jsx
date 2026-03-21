@@ -41,9 +41,9 @@ export default function Creators() {
         setLoading(true);
         try {
             const [usersRes, portfoliosRes, ratingsRes] = await Promise.all([
-                getUsers(),
-                getPortfolios(),
-                getRatings()
+                getUsers().catch(() => ({ data: [] })),
+                getPortfolios().catch(() => ({ data: [] })),
+                getRatings().catch(() => ({ data: [] }))
             ]);
 
             const portfoliosMap = {};
@@ -175,6 +175,13 @@ export default function Creators() {
             if (!user) return navigate('/login');
             await followUser(user.id, id);
             toast.success(`Followed creator!`);
+            
+            // Notify the creator that someone followed them
+            await createNotification({
+                userId: id,
+                type: 'follow',
+                title: `${user.name || 'Someone'} started following you.`
+            });
         } catch (err) {
             console.error(err);
         }
@@ -187,11 +194,13 @@ export default function Creators() {
             return;
         }
         try {
-            await createHireRequest({ creatorId: creator.id, clientId: user.id, clientName: user.name, projectDetails: "Initial Outreach", budget: 0, status: "PENDING" });
+            // Find the creator in the active list to optionally get their name
+            const theCreator = creators.find(c => c.id === creatorId);
+            const creatorName = theCreator ? theCreator.name : "Creator";
 
             // Generate notification for creator
             await createNotification({
-                userId: creator.id,
+                userId: creatorId,
                 type: 'hire',
                 title: `You have been hired by ${user.name}`
             });
@@ -200,7 +209,7 @@ export default function Creators() {
             await createNotification({
                 userId: user.id,
                 type: 'hire',
-                title: `You hired ${creator.name}`
+                title: `You hired ${creatorName}`
             });
 
             toast.success("Hire request sent successfully!");
