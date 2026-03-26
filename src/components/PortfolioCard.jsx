@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Star, Eye, Bookmark, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { getRatingsByCreator } from '../services/api';
 
 export default function PortfolioCard({ portfolio }) {
     if (!portfolio) {
@@ -10,10 +11,28 @@ export default function PortfolioCard({ portfolio }) {
     }
     const { id, basicInfo, stats, media, theme } = portfolio;
 
-    // Attempt to grab the first image, or a fallback color
     const previewImage = media && media.length > 0 && media[0].type === 'image'
         ? media[0].preview
         : null;
+
+    const [creatorRating, setCreatorRating] = useState("0.0");
+
+    useEffect(() => {
+        const fetchCreatorRating = async () => {
+            if (!portfolio?.userId) return;
+            try {
+                const res = await getRatingsByCreator(portfolio.userId);
+                if (res.data && res.data.length > 0) {
+                    const total = res.data.reduce((acc, r) => acc + r.rating, 0);
+                    const avg = (total / res.data.length).toFixed(1);
+                    setCreatorRating(avg);
+                }
+            } catch (error) {
+                console.error("Failed to fetch creator ratings", error);
+            }
+        };
+        fetchCreatorRating();
+    }, [portfolio?.userId]);
 
     return (
         <motion.div
@@ -37,15 +56,15 @@ export default function PortfolioCard({ portfolio }) {
             </Link>
 
             <div className="p-4 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
+                <Link to={`/profile/${portfolio.userId}`} className="flex items-center gap-3 min-w-0 hover:opacity-80 transition-opacity select-none" onClick={(e) => e.stopPropagation()}>
                     <img src={basicInfo?.profileImage || `https://ui-avatars.com/api/?name=${basicInfo?.fullName || 'U'}`} alt="avatar" className="w-8 h-8 rounded-full border border-theme-border shrink-0 object-cover" />
                     <div className="truncate">
-                        <h3 className="font-bold text-sm text-theme-text truncate leading-tight group-hover:text-lavender transition-colors">{basicInfo?.fullName}</h3>
+                        <h3 className="font-bold text-sm text-theme-text truncate leading-tight hover:text-lavender transition-colors">{basicInfo?.fullName}</h3>
                         <div className="flex items-center gap-1 text-[10px] text-yellow-500 font-bold">
-                            <Star className="w-3.5 h-3.5 fill-current" /> {basicInfo?.rating || "0.0"}
+                            <Star className="w-3.5 h-3.5 fill-current" /> {creatorRating}
                         </div>
                     </div>
-                </div>
+                </Link>
 
                 <div className="flex items-center gap-2 text-xs text-theme-muted shrink-0 font-medium">
                     <span className="flex items-center gap-1 hover:text-red-500 transition-colors">

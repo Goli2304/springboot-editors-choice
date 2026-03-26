@@ -15,7 +15,7 @@ export default function MasterclassDetail() {
         const fetchCourse = async () => {
             try {
                 const res = await getMasterclasses();
-                const found = res.data.find(c => c.id === Number(id));
+                const found = res.data.find(c => String(c.id) === String(id));
                 setCourse(found);
             } catch (err) {
                 console.error("Failed to load course details:", err);

@@ -1,15 +1,20 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Eye, EyeOff, User, Lock } from 'lucide-react';
-import { useEffect } from 'react';
 import { toast } from 'react-hot-toast';
+import { forgotPassword, resetPassword } from '../services/api';
 
 export default function Login() {
     const [identifier, setIdentifier] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
+
+    const [view, setView] = useState('login'); // 'login', 'forgot_email', 'reset_otp'
+    const [resetEmail, setResetEmail] = useState('');
+    const [resetOtp, setResetOtp] = useState('');
+    const [newPassword, setNewPassword] = useState('');
 
     const { login, user } = useAuth();
     const navigate = useNavigate();
@@ -35,6 +40,32 @@ export default function Login() {
         }
     };
 
+    const handleForgotPassword = async (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+        try {
+            await forgotPassword(resetEmail);
+            toast.success('Reset code sent to your email!');
+            setView('reset_otp');
+        } catch (err) {
+            setErrorMsg(err.response?.data?.message || 'Failed to send reset code.');
+        }
+    };
+
+    const handleResetPassword = async (e) => {
+        e.preventDefault();
+        setErrorMsg('');
+        try {
+            await resetPassword({ email: resetEmail, otp: resetOtp, newPassword });
+            toast.success('Password reset successfully! You can now sign in.');
+            setView('login');
+            setResetOtp('');
+            setNewPassword('');
+        } catch (err) {
+            setErrorMsg(err.response?.data?.message || 'Failed to reset password.');
+        }
+    };
+
     return (
         <div className="min-h-screen relative flex items-center justify-center p-4 overflow-hidden">
             {/* Background Image & Overlay */}
@@ -53,7 +84,11 @@ export default function Login() {
             <div className="relative z-10 w-full max-w-[420px] rounded-[14px] p-8 glass-effect fade-in-up">
                 <div className="text-center mb-8">
                     <h1 className="text-4xl font-bold mb-2 tracking-tight text-white font-poppins">Editor's Choice</h1>
-                    <p className="text-gray-300 text-sm font-light font-inter">Sign in to continue</p>
+                    <p className="text-gray-300 text-sm font-light font-inter">
+                        {view === 'login' && "Sign in to continue"}
+                        {view === 'forgot_email' && "Reset your password"}
+                        {view === 'reset_otp' && "Enter verification code"}
+                    </p>
                 </div>
 
                 {errorMsg && (
@@ -62,6 +97,8 @@ export default function Login() {
                     </div>
                 )}
 
+                {view === 'login' && (
+                <>
                 <form onSubmit={handleLogin} className="flex flex-col gap-4">
                     <div className="relative">
                         <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
@@ -95,7 +132,7 @@ export default function Login() {
                     </div>
 
                     <div className="flex justify-end mt-[-8px]">
-                        <a href="#" className="text-xs text-lavender hover:text-lavender-light transition-colors hover:underline">Forgot Password?</a>
+                        <button type="button" onClick={() => { setView('forgot_email'); setErrorMsg(''); }} className="text-xs text-lavender hover:text-lavender-light transition-colors hover:underline">Forgot Password?</button>
                     </div>
 
                     <button
@@ -125,6 +162,67 @@ export default function Login() {
                         Join Now
                     </button>
                 </div>
+                </>
+                )}
+
+                {view === 'forgot_email' && (
+                    <form onSubmit={handleForgotPassword} className="flex flex-col gap-4">
+                        <div className="relative">
+                            <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                            <input
+                                type="email"
+                                placeholder="Enter your email address"
+                                value={resetEmail}
+                                onChange={(e) => setResetEmail(e.target.value)}
+                                required
+                                className="w-full bg-white/5 border border-white/10 rounded-lg py-3 px-4 pl-11 text-white placeholder-gray-400 focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-all font-inter text-sm"
+                            />
+                        </div>
+                        <button type="submit" className="w-full bg-lavender text-white font-semibold py-3 rounded-lg hover:bg-lavender-dark transition-all shadow-lg font-poppins mt-2">
+                            Send Reset Code
+                        </button>
+                        <button type="button" onClick={() => { setView('login'); setErrorMsg(''); }} className="text-sm text-gray-400 hover:text-white transition-colors mt-2">
+                            Back to Sign In
+                        </button>
+                    </form>
+                )}
+
+                {view === 'reset_otp' && (
+                    <form onSubmit={handleResetPassword} className="flex flex-col gap-4">
+                        <input
+                            type="text"
+                            placeholder="6-Digit OTP Code"
+                            value={resetOtp}
+                            onChange={(e) => setResetOtp(e.target.value)}
+                            required
+                            className="w-full bg-white/5 border border-white/10 rounded-lg py-3 px-4 text-white placeholder-gray-400 focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-all font-inter text-sm tracking-widest text-center mx-auto max-w-[200px]"
+                        />
+                        <div className="relative">
+                            <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                placeholder="New Password"
+                                value={newPassword}
+                                onChange={(e) => setNewPassword(e.target.value)}
+                                required
+                                className="w-full bg-white/5 border border-white/10 rounded-lg py-3 px-4 pl-11 pr-11 text-white placeholder-gray-400 focus:outline-none focus:border-lavender focus:ring-2 focus:ring-lavender/20 transition-all font-inter text-sm"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword(!showPassword)}
+                                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+                            >
+                                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                            </button>
+                        </div>
+                        <button type="submit" className="w-full bg-lavender text-white font-semibold py-3 rounded-lg hover:bg-lavender-dark transition-all shadow-lg font-poppins mt-2">
+                            Reset Password
+                        </button>
+                        <button type="button" onClick={() => { setView('login'); setErrorMsg(''); }} className="text-sm text-gray-400 hover:text-white transition-colors mt-2">
+                            Back to Sign In
+                        </button>
+                    </form>
+                )}
             </div>
         </div>
     );

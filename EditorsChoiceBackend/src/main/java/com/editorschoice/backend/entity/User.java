@@ -36,6 +36,10 @@ public class User {
     private String customEntityType;
     private String mobileNumber;
     private String aboutDetails;
+
+    // Password Reset
+    private String resetOtp;
+    private LocalDateTime resetOtpExpiry;
     
     public User() {}
 
@@ -104,4 +108,10 @@ public class User {
 
     public String getAboutDetails() { return aboutDetails; }
     public void setAboutDetails(String aboutDetails) { this.aboutDetails = aboutDetails; }
+
+    public String getResetOtp() { return resetOtp; }
+    public void setResetOtp(String resetOtp) { this.resetOtp = resetOtp; }
+
+    public LocalDateTime getResetOtpExpiry() { return resetOtpExpiry; }
+    public void setResetOtpExpiry(LocalDateTime resetOtpExpiry) { this.resetOtpExpiry = resetOtpExpiry; }
 }

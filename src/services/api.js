@@ -24,6 +24,10 @@ const triggerSync = () => {
     localStorage.setItem('admin_sync_timestamp', Date.now().toString());
 };
 
+// --- AUTH ---
+export const forgotPassword = (email) => apiSpringBoot.post('/auth/forgot-password', { email });
+export const resetPassword = (data) => apiSpringBoot.post('/auth/reset-password', data);
+
 // --- USERS ---
 export const getUsers = () => apiSpringBoot.get('/users');
 export const getCurrentUser = () => apiSpringBoot.get('/users/me');

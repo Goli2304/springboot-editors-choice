@@ -42,4 +42,34 @@ public class EmailService {
             System.err.println("Failed to send email. Ensure application.yml has valid SMTP credentials: " + e.getMessage());
         }
     }
+
+    public void sendPasswordResetEmail(String toEmail, String otp) {
+        if (mailSender == null) {
+            System.err.println("WARNING: JavaMailSender is not configured. Email will not be sent physically.");
+            System.out.println("Mock Email Dispatch: Password Reset OTP for " + toEmail + " is: " + otp);
+            return;
+        }
+
+        try {
+            SimpleMailMessage mailMessage = new SimpleMailMessage();
+            mailMessage.setTo(toEmail);
+            mailMessage.setSubject("Editor's Choice - Password Reset Verification Code");
+            
+            String content = "Hello,\n\n"
+                    + "We received a request to reset your password for your Editor's Choice account.\n\n"
+                    + "Your password reset verification code is:\n"
+                    + otp + "\n\n"
+                    + "This code will expire in 15 minutes.\n\n"
+                    + "If you did not request a password reset, please ignore this email or contact support if you have questions.\n\n"
+                    + "Best regards,\nThe Editor's Choice Team";
+            
+            mailMessage.setText(content);
+            mailMessage.setFrom("parthvora2307@gmail.com");
+
+            mailSender.send(mailMessage);
+            System.out.println("Password reset email successfully sent to: " + toEmail);
+        } catch (Exception e) {
+            System.err.println("Failed to send password reset email: " + e.getMessage());
+        }
+    }
 }

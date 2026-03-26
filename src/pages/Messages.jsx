@@ -66,19 +66,18 @@ export default function Messages() {
 
                 // Handle targetUserId from URL - This user should ALWAYS be visible if they are the direct target
                 if (targetUserId && targetUserId !== String(user.id)) {
-                    const tIdNum = Number(targetUserId);
-                    let existing = filteredConvs.find(c => c.participantIds.includes(tIdNum));
+                    let existing = filteredConvs.find(c => c.participantIds.includes(String(targetUserId)));
 
                     if (!existing) {
                         // Check if it exists in the raw unsorted list but was filtered out (e.g. not followed)
-                        const rawExisting = loadedConvs.find(c => c.participantIds.includes(tIdNum));
+                        const rawExisting = loadedConvs.find(c => c.participantIds.includes(String(targetUserId)));
                         if (rawExisting) {
                             filteredConvs = [rawExisting, ...filteredConvs];
                             setActiveChat(rawExisting.id);
                         } else {
                             // Create a new empty conversation visually
                             const newConv = await createConversation({
-                                participantIds: [user.id, tIdNum],
+                                participantIds: [String(user.id), String(targetUserId)],
                                 lastMessage: "Start a conversation",
                                 lastTimestamp: new Date().toISOString()
                             });
@@ -309,7 +308,7 @@ export default function Messages() {
                                                 onClick={async () => {
                                                     setSearchQuery('');
                                                     // Check if conv exists
-                                                    let existingConv = conversations.find(c => c.participantIds.includes(u.id) || c.participantIds.includes(Number(u.id)));
+                                                    let existingConv = conversations.find(c => c.participantIds.includes(String(u.id)));
                                                     if (existingConv) {
                                                         handleChatSelect(existingConv.id, u.id);
                                                     } else {

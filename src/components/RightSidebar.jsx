@@ -29,7 +29,7 @@ export default function RightSidebar() {
                 const trendCreators = creatorsRes.data
                     .filter(u => u.role?.toLowerCase() === 'creator')
                     .map(c => {
-                        const cRatings = allRatings.filter(r => r.creatorId === c.id || r.creatorId === Number(c.id));
+                        const cRatings = allRatings.filter(r => String(r.creatorId) === String(c.id));
                         const avg = cRatings.length > 0
                             ? (cRatings.reduce((acc, r) => acc + r.rating, 0) / cRatings.length).toFixed(1)
                             : "0.0";

@@ -18,7 +18,8 @@ export default function Profile() {
     const navigate = useNavigate();
 
     // Use URL ID if viewing someone else, otherwise fallback to logged-in user
-    const profileId = id ? parseInt(id) : user?.id;
+    // Fixed: Do not use parseInt for MongoDB Hex IDs
+    const profileId = id ? id : user?.id;
     const isOwner = user?.id === profileId;
 
     const [profileUser, setProfileUser] = useState(null);
@@ -316,7 +317,7 @@ export default function Profile() {
                                             ) : (
                                                 <div className="space-y-2">
                                                     {participations.map(part => {
-                                                        const challenge = allChallenges.find(c => c.id === part.challengeId || c.id === Number(part.challengeId));
+                                                        const challenge = allChallenges.find(c => c.id === part.challengeId || String(c.id) === String(part.challengeId));
                                                         const rank = part.rank;
                                                         const isWinner = rank && rank <= 3;
                                                         const rankColors = {
