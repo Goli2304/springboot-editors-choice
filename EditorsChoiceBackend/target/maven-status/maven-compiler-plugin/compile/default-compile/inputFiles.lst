@@ -15,6 +15,8 @@ C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsCho
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\entity\Notification.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\entity\Conversation.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\repository\PostRepository.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\controller\GigApplicationController.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\service\GigService.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\service\NotificationService.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\entity\Rating.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\controller\RatingController.java
@@ -34,7 +36,10 @@ C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsCho
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\entity\Message.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\repository\CommentRepository.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\security\JwtAuthenticationFilter.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\entity\Gig.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\repository\GigApplicationRepository.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\controller\AuthController.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\repository\GigRepository.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\controller\NotificationController.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\entity\PortfolioStats.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\dto\LoginRequest.java
@@ -47,7 +52,10 @@ C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsCho
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\controller\LikeController.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\repository\FollowRepository.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\BackendApplication.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\entity\GigApplication.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\service\GigApplicationService.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\repository\ConversationRepository.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\repository\NotificationRepository.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\security\CustomUserDetailsService.java
+C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\controller\GigController.java
 C:\Users\parth vora\Desktop\Editor-s-Choice-main\Editor-s-Choice-main\EditorsChoiceFrontend\EditorsChoiceBackend\src\main\java\com\editorschoice\backend\dto\SignupRequest.java

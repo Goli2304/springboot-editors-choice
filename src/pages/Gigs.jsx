@@ -221,6 +221,38 @@ export default function Gigs() {
         }
     };
 
+    const handleAcceptApplication = async (app, gig) => {
+        try {
+            const res = await updateGigApplication(app.id, { status: 'accept' });
+            setApplications(applications.map(a => a.id === app.id ? res.data : a));
+
+            // Notify Creator
+            await createNotification({
+                userId: app.creatorId,
+                type: 'briefcase',
+                title: `${user.name || gig.client} accepted your application for: ${gig.title}!`,
+                actionLink: `/gigs`,
+                notificationType: 'gig_accepted'
+            });
+
+            toast.success("Application accepted!");
+        } catch (err) {
+            console.error("Failed to accept application:", err);
+            toast.error("Error accepting application");
+        }
+    };
+
+    const handleRejectApplication = async (app, gig) => {
+        try {
+            const res = await updateGigApplication(app.id, { status: 'reject' });
+            setApplications(applications.map(a => a.id === app.id ? res.data : a));
+            toast.success("Application rejected.");
+        } catch (err) {
+            console.error("Failed to reject application:", err);
+            toast.error("Error rejecting application");
+        }
+    };
+
     return (
         <div className="min-h-screen bg-theme-bg text-theme-text font-inter transition-colors duration-300">
             <TopNavBar />
@@ -411,6 +443,43 @@ export default function Gigs() {
                                                                 >
                                                                     Delete Gig
                                                                 </button>
+                                                            </div>
+                                                        )}
+
+                                                        {(activeRole?.toUpperCase() === 'CLIENT' && (g.clientId === user.id || g.clientId === user.id.toString())) && (
+                                                            <div className="mt-6 border-t border-white/5 pt-4">
+                                                                <h4 className="text-xs font-bold text-lavender uppercase tracking-widest mb-4">Applications Received</h4>
+                                                                {applications.filter(a => a.gigId === g.id).length === 0 ? (
+                                                                    <p className="text-sm text-gray-500 bg-white/5 py-3 px-4 rounded-lg">No applications yet.</p>
+                                                                ) : (
+                                                                    <div className="space-y-3">
+                                                                        {applications.filter(a => a.gigId === g.id).map(app => (
+                                                                            <div key={app.id} className="bg-black/20 border border-white/5 rounded-xl p-4 flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
+                                                                                <div className="flex-1">
+                                                                                    <h5 className="font-bold text-white text-sm mb-1">{app.creatorName}</h5>
+                                                                                    <p className="text-xs text-gray-400 mb-2 line-clamp-2">{app.workDescription}</p>
+                                                                                    {app.videoUrl && (
+                                                                                        <a href={app.videoUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-lavender hover:underline break-all">
+                                                                                            View Portfolio/Work
+                                                                                        </a>
+                                                                                    )}
+                                                                                </div>
+                                                                                <div className="flex gap-2 w-full md:w-auto mt-2 md:mt-0">
+                                                                                    {app.status === 'accept' ? (
+                                                                                        <span className="bg-green-500/10 text-green-500 font-bold py-1.5 px-4 rounded-lg text-xs border border-green-500/20 w-full md:w-auto text-center">Accepted</span>
+                                                                                    ) : app.status === 'reject' ? (
+                                                                                        <span className="bg-red-500/10 text-red-500 font-bold py-1.5 px-4 rounded-lg text-xs border border-red-500/20 w-full md:w-auto text-center">Rejected</span>
+                                                                                    ) : (
+                                                                                        <>
+                                                                                            <button onClick={(e) => { e.stopPropagation(); handleAcceptApplication(app, g); }} className="flex-1 md:flex-none bg-green-500/10 hover:bg-green-500 hover:text-white text-green-500 transition-colors font-bold py-1.5 px-4 rounded-lg text-xs border border-green-500/20">Accept</button>
+                                                                                            <button onClick={(e) => { e.stopPropagation(); handleRejectApplication(app, g); }} className="flex-1 md:flex-none bg-red-500/10 hover:bg-red-500 hover:text-white text-red-500 transition-colors font-bold py-1.5 px-4 rounded-lg text-xs border border-red-500/20">Reject</button>
+                                                                                        </>
+                                                                                    )}
+                                                                                </div>
+                                                                            </div>
+                                                                        ))}
+                                                                    </div>
+                                                                )}
                                                             </div>
                                                         )}
                                                     </div>

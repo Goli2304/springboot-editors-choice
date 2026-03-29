@@ -36,7 +36,7 @@ public class AuthController {
                     .httpOnly(true)
                     .secure(false) // Assuming localhost / HTTP for development
                     .path("/")
-                    .maxAge(7 * 24 * 60 * 60)
+                    // Removed maxAge so it acts as a session cookie (expires when browser closes)
                     .build();
             res.addHeader(HttpHeaders.SET_COOKIE, springCookie.toString());
 
@@ -82,7 +82,7 @@ public class AuthController {
                     .httpOnly(true)
                     .secure(false)
                     .path("/")
-                    .maxAge(7 * 24 * 60 * 60)
+                    // Removed maxAge so it acts as a session cookie (expires when browser closes)
                     .build();
             res.addHeader(HttpHeaders.SET_COOKIE, springCookie.toString());
 

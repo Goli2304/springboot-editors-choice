@@ -19,8 +19,8 @@ export default function PortfolioEdit() {
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
 
-    // Original Portfolio State (to keep unedited sections safe)
     const [originalPortfolio, setOriginalPortfolio] = useState(null);
+    const isCreator = user?.role?.toUpperCase() === 'CREATOR' || (Array.isArray(user?.roles) && user?.roles.some(r => r.toUpperCase() === 'CREATOR'));
 
     // Form State
     const [basicInfo, setBasicInfo] = useState({
@@ -94,7 +94,7 @@ export default function PortfolioEdit() {
             }));
 
             // Only update fields. Editors can only edit content, not theme. (Mock role check here)
-            const updatedTheme = user?.role === 'creator' ? theme : originalPortfolio.theme;
+            const updatedTheme = isCreator ? theme : originalPortfolio.theme;
 
             const portfolioData = {
                 basicInfo: {
@@ -265,8 +265,8 @@ export default function PortfolioEdit() {
                                 <label className="block text-xs font-semibold uppercase tracking-widest text-theme-muted mb-3 flex items-center gap-2"><Palette className="w-4 h-4" /> Base Color</label>
                                 <input
                                     type="color"
-                                    disabled={user?.role !== 'creator'}
-                                    value={user?.role === 'creator' ? theme.themeColor : originalPortfolio?.theme?.themeColor}
+                                    disabled={!isCreator}
+                                    value={isCreator ? theme.themeColor : originalPortfolio?.theme?.themeColor}
                                     onChange={e => setTheme({ ...theme, themeColor: e.target.value })}
                                     className="w-full h-12 rounded-lg cursor-pointer bg-theme-surface border border-theme-border p-1 disabled:opacity-50 disabled:cursor-not-allowed"
                                 />
@@ -274,8 +274,8 @@ export default function PortfolioEdit() {
                             <div>
                                 <label className="block text-xs font-semibold uppercase tracking-widest text-theme-muted mb-3 flex items-center gap-2"><Layout className="w-4 h-4" /> Layout Style</label>
                                 <select
-                                    disabled={user?.role !== 'creator'}
-                                    value={user?.role === 'creator' ? theme.layout : originalPortfolio?.theme?.layout}
+                                    disabled={!isCreator}
+                                    value={isCreator ? theme.layout : originalPortfolio?.theme?.layout}
                                     onChange={e => setTheme({ ...theme, layout: e.target.value })}
                                     className="w-full bg-theme-surface border border-theme-border rounded-xl py-3 px-4 focus:border-lavender focus:outline-none appearance-none disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
@@ -287,8 +287,8 @@ export default function PortfolioEdit() {
                             <div>
                                 <label className="block text-xs font-semibold uppercase tracking-widest text-theme-muted mb-3 flex items-center gap-2"><Type className="w-4 h-4" /> Typography</label>
                                 <select
-                                    disabled={user?.role !== 'creator'}
-                                    value={user?.role === 'creator' ? theme.font : originalPortfolio?.theme?.font}
+                                    disabled={!isCreator}
+                                    value={isCreator ? theme.font : originalPortfolio?.theme?.font}
                                     onChange={e => setTheme({ ...theme, font: e.target.value })}
                                     className="w-full bg-theme-surface border border-theme-border rounded-xl py-3 px-4 focus:border-lavender focus:outline-none appearance-none disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
@@ -299,7 +299,7 @@ export default function PortfolioEdit() {
                             </div>
                         </div>
 
-                        {user?.role !== 'creator' && (
+                        {!isCreator && (
                             <div className="p-4 bg-lavender/5 border border-lavender/20 rounded-xl text-sm text-theme-muted">
                                 <strong>Note:</strong> Advanced theme customization (colors, fonts, layouts) is reserved for <span className="text-lavender font-bold">Creator</span> accounts.
                             </div>

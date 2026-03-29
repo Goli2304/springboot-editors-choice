@@ -1,20 +1,47 @@
 import React, { useRef } from 'react';
 import { Upload, X, Film, Image as ImageIcon } from 'lucide-react';
+import { toast } from 'react-hot-toast';
 
 export default function MediaUploader({ mediaFiles, setMediaFiles }) {
     const fileInputRef = useRef(null);
 
-    const handleFileSelect = (e) => {
+    const handleFileSelect = async (e) => {
         const files = Array.from(e.target.files);
-        const newMedia = files.map(file => ({
-            id: Date.now() + Math.random().toString(),
-            file,
-            preview: URL.createObjectURL(file),
-            type: file.type.startsWith('video/') ? 'video' : 'image',
-            title: file.name
-        }));
+        
+        // Filter out massive files to prevent MongoDB crashes (Max 10MB per file)
+        const validFiles = files.filter(f => {
+            if (f.size > 10 * 1024 * 1024) {
+                toast.error(`File ${f.name} is too large. Max size is 10MB.`);
+                return false;
+            }
+            return true;
+        });
 
+        if (validFiles.length === 0) {
+            if (fileInputRef.current) fileInputRef.current.value = '';
+            return;
+        }
+
+        const processFile = (file) => {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => {
+                    resolve({
+                        id: Date.now() + Math.random().toString(),
+                        file,
+                        preview: reader.result,
+                        type: file.type.startsWith('video/') ? 'video' : 'image',
+                        title: file.name
+                    });
+                };
+            });
+        };
+
+        const newMedia = await Promise.all(validFiles.map(processFile));
         setMediaFiles(prev => [...prev, ...newMedia]);
+
+        if (fileInputRef.current) fileInputRef.current.value = '';
     };
 
     const removeMedia = (idToRemove) => {
@@ -51,9 +78,10 @@ export default function MediaUploader({ mediaFiles, setMediaFiles }) {
                             {media.type === 'image' ? (
                                 <img src={media.preview} alt={media.title} className="w-full h-full object-cover" />
                             ) : (
-                                <div className="w-full h-full flex flex-col items-center justify-center bg-black/80 text-white">
-                                    <Film className="w-8 h-8 mb-2" />
-                                    <span className="text-xs truncate w-full px-2 text-center">{media.title}</span>
+                                <div className="w-full h-full flex flex-col items-center justify-center bg-black/80 text-white relative">
+                                    <Film className="w-8 h-8 mb-2 z-10" />
+                                    <span className="text-xs truncate w-full px-2 text-center z-10">{media.title}</span>
+                                    <video src={media.preview} className="absolute inset-0 w-full h-full object-cover opacity-30" autoPlay muted loop playsInline />
                                 </div>
                             )}
 

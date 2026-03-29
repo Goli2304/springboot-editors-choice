@@ -146,19 +146,19 @@ export const createContactMessage = (data) => apiSpringBoot.post('/contactMessag
 export const updateContactMessage = (id, data) => apiSpringBoot.patch(`/contactMessages/${id}`, data);
 
 // --- GIGS & HIRING ---
-export const getGigs = () => api.get('/gigs?_sort=createdAt&_order=desc');
-export const createGig = (data) => api.post('/gigs', { ...data, createdAt: new Date().toISOString() });
-export const updateGig = (id, data) => api.patch(`/gigs/${id}`, data);
+export const getGigs = () => apiSpringBoot.get('/gigs');
+export const createGig = (data) => apiSpringBoot.post('/gigs', data);
+export const updateGig = (id, data) => apiSpringBoot.patch(`/gigs/${id}`, data);
 export const deleteGig = async (id) => {
-    const response = await api.delete(`/gigs/${id}`);
+    const response = await apiSpringBoot.delete(`/gigs/${id}`);
     triggerSync();
     return response;
 };
 export const createHireRequest = (data) => api.post('/hireRequests', { ...data, createdAt: new Date().toISOString() });
-export const getGigApplications = () => api.get('/gigApplications');
-export const createGigApplication = (data) => api.post('/gigApplications', { ...data, createdAt: new Date().toISOString(), status: 'pending' });
-export const deleteGigApplication = (id) => api.delete(`/gigApplications/${id}`);
-export const updateGigApplication = (id, data) => api.patch(`/gigApplications/${id}`, data);
+export const getGigApplications = () => apiSpringBoot.get('/gigApplications');
+export const createGigApplication = (data) => apiSpringBoot.post('/gigApplications', data);
+export const deleteGigApplication = (id) => apiSpringBoot.delete(`/gigApplications/${id}`);
+export const updateGigApplication = (id, data) => apiSpringBoot.patch(`/gigApplications/${id}`, data);
 
 // --- NOTIFICATIONS ---
 export const getNotifications = (userId) => apiSpringBoot.get(`/notifications?userId=${userId}`);

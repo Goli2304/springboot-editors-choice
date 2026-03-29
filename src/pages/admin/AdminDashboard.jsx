@@ -332,11 +332,17 @@ const AdminDashboard = () => {
                                                 </div>
                                             </td>
                                             <td className="px-6 py-4 flex justify-end gap-2 items-center h-full">
-                                                {!u.verified && <button onClick={() => handleVerifyUser(u.id)} className="px-3 py-1 bg-lavender text-white rounded text-xs font-bold">Verify</button>}
-                                                <button onClick={() => handleToggleEnable(u)} className={`px-3 py-1 rounded text-xs font-bold border ${u.isEnabled === false ? 'border-emerald-500 text-emerald-500' : 'border-red-500 text-red-500'}`}>
-                                                    {u.isEnabled === false ? 'Enable' : 'Disable'}
-                                                </button>
-                                                <button onClick={() => handleDeleteUser(u.id)} className="p-1.5 text-theme-muted hover:text-red-500 transition-colors"><Trash2 className="w-4 h-4" /></button>
+                                                {(u.id !== user?.id && u.role?.toUpperCase() !== 'ADMIN' && !u.roles?.includes('ADMIN')) ? (
+                                                    <>
+                                                        {!u.verified && <button onClick={() => handleVerifyUser(u.id)} className="px-3 py-1 bg-lavender text-white rounded text-xs font-bold">Verify</button>}
+                                                        <button onClick={() => handleToggleEnable(u)} className={`px-3 py-1 rounded text-xs font-bold border ${u.isEnabled === false ? 'border-emerald-500 text-emerald-500' : 'border-red-500 text-red-500'}`}>
+                                                            {u.isEnabled === false ? 'Enable' : 'Disable'}
+                                                        </button>
+                                                        <button onClick={() => handleDeleteUser(u.id)} className="p-1.5 text-theme-muted hover:text-red-500 transition-colors"><Trash2 className="w-4 h-4" /></button>
+                                                    </>
+                                                ) : (
+                                                    <span className="text-[10px] text-theme-muted font-bold tracking-widest uppercase bg-theme-surface border border-theme-border px-3 py-1 rounded">Protected</span>
+                                                )}
                                             </td>
                                         </tr>
                                     );

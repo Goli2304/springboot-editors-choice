@@ -30,6 +30,16 @@ export default function Login() {
         e.preventDefault();
         setErrorMsg('');
 
+        if (identifier.trim().length < 3) {
+            setErrorMsg('Username or email must be at least 3 characters.');
+            return;
+        }
+
+        if (password.length < 6) {
+            setErrorMsg('Password must be at least 6 characters.');
+            return;
+        }
+
         // Simulate login API call defined in AuthContext
         const res = await login({ identifier, password });
 
@@ -43,6 +53,13 @@ export default function Login() {
     const handleForgotPassword = async (e) => {
         e.preventDefault();
         setErrorMsg('');
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(resetEmail)) {
+            setErrorMsg('Please enter a valid email address.');
+            return;
+        }
+
         try {
             await forgotPassword(resetEmail);
             toast.success('Reset code sent to your email!');
@@ -55,6 +72,17 @@ export default function Login() {
     const handleResetPassword = async (e) => {
         e.preventDefault();
         setErrorMsg('');
+
+        if (!/^\d{6}$/.test(resetOtp.trim())) {
+            setErrorMsg('OTP must be exactly 6 digits.');
+            return;
+        }
+
+        if (newPassword.length < 6) {
+            setErrorMsg('New password must be at least 6 characters long.');
+            return;
+        }
+
         try {
             await resetPassword({ email: resetEmail, otp: resetOtp, newPassword });
             toast.success('Password reset successfully! You can now sign in.');
